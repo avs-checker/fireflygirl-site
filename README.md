@@ -141,3 +141,7 @@ fireflygirl/
 ### 發光小測驗
 
 3 題皆為 A 語聊／B 字聊／C 直播；多數決決定結果（聲音型／文字型／直播型），三題各選不同則為三棲型（CTA＝「三種都想了解」）。`data-quiz-answer` 值：`voice`、`text`、`live`。
+
+### 註冊教學（#signup）
+
+新 section 位於 FAQ 之後、quiz 之前（三語），三步：下載／開啟 SUGO → 註冊成功後看系統訊息 → 點「加入公會」；附邀請碼 BXSLNF、下載連結與手動綁定路徑（我的 → 邀請好友 → 輸入邀請碼）。主選單與 footer 已加入連結；後續編號改為 quiz 09、apply 10。

@@ -583,6 +583,9 @@ button{font-family:inherit;color:inherit}
 .flow__num{display:block;margin-bottom:14px;font-family:var(--font-latin);font-size:.72rem;letter-spacing:.16em;color:var(--lime)}
 .flow__item h3{margin:0 0 8px;font-size:1.2rem}
 .flow__item p{margin:0;font-size:.85rem;line-height:1.8;color:var(--muted)}
+.signup-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.signup-code{color:var(--lime);letter-spacing:.05em;margin-left:2px}
+.signup-cta .btn{flex:none}
 
 .process-cta{
   display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
