@@ -1,0 +1,15 @@
+{
+  "name": "fireflygirl-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "螢火蟲SUGO Girl recruitment site — Cloudflare Workers static assets + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply fireflygirl-applications --local",
+    "db:migrate:remote": "wrangler d1 migrations apply fireflygirl-applications --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}

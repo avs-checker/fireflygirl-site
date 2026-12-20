@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+.DS_Store
+data/
+*.db
+*.sqlite
+*.sqlite3
+.gocache/
+.gomodcache/
+.gopath/

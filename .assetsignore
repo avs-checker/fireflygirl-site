@@ -1,0 +1,21 @@
+# Internal deployment files — do not expose as public assets.
+wrangler.jsonc
+cloudflare/
+README.md
+CLOUDFLARE.md
+preview/
+package.json
+package-lock.json
+.assetsignore
+.gitignore
+
+.wrangler/
+node_modules/
+GO.md
+main.go
+main_test.go
+go.mod
+go.sum
+data/
+*.db
+.git/
