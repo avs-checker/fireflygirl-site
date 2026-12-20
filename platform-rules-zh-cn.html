@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUGO 平台规范｜萤火虫SUGO Girl</title>
+  <meta name="description" content="SUGO 平台规范：总则、开播违规管理办法（违规行为、处罚规则说明）、附则。">
+  <meta name="theme-color" content="#050806">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/img/sugo-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .terms-topbar{position:sticky;top:0;z-index:30;background:rgba(5,8,6,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .terms-topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+    .terms-topbar .brand{display:flex;align-items:center;gap:9px;min-width:0}
+    .terms-main{padding:40px 0 64px}
+    .terms-head{padding:6px 0 30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+    .terms-kicker{font-family:var(--font-latin);font-size:.68rem;letter-spacing:.24em;color:var(--lime)}
+    .terms-title{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.05;margin:12px 0 12px}
+    .terms-updated{color:var(--muted);font-size:.8rem;margin:0}
+    .terms-layout{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:40px;align-items:start}
+    .terms-toc{position:sticky;top:105px;max-height:calc(100vh - 130px);overflow:auto;border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px;background:rgba(255,255,255,.015)}
+    .terms-toc__title{font-size:.68rem;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+    .terms-toc ol{list-style:none;margin:0;padding:0}
+    .terms-toc a{display:block;padding:6px 0;font-size:.78rem;line-height:1.45;color:var(--text-soft);border-bottom:1px solid rgba(214,255,181,.06)}
+    .terms-toc a:hover{color:var(--lime)}
+    .terms-body{border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,52px);background:linear-gradient(165deg,rgba(255,255,255,.035),rgba(255,255,255,.005))}
+    .terms-body h2{margin:44px 0 18px;padding-top:26px;border-top:1px solid var(--line);font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3;color:var(--lime);scroll-margin-top:110px}
+    .terms-body h2:first-child{margin-top:0;padding-top:0;border-top:0}
+    .terms-body p{margin:0 0 15px;color:var(--text-soft);font-size:.9rem;line-height:1.9}
+    .terms-body b{color:var(--text);font-weight:700}
+    .terms-body a{color:var(--lime);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+    .terms-body ul{margin:0 0 16px;padding-left:1.3em;color:var(--text-soft);font-size:.9rem}
+    .terms-source{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;font-size:.78rem;color:var(--muted)}
+    .terms-source a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+    .terms-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+    @media (max-width:960px){.terms-layout{grid-template-columns:1fr;gap:24px}.terms-toc{position:static;max-height:240px}.terms-main{padding-top:28px}}
+    @media (max-width:600px){.terms-topbar__inner{padding:12px 0}.terms-title{font-size:2.25rem}.terms-body{padding:22px 18px}.terms-body p{font-size:.86rem}.terms-head .btn--sm{display:none}}
+  </style>
+    <style>
+    .terms-body h3{margin:28px 0 10px;font-size:clamp(1.08rem,1.8vw,1.35rem);line-height:1.45;color:var(--text);scroll-margin-top:110px}
+    .terms-body li{margin:4px 0}
+    .terms-toc .toc-sub a{padding-left:10px;font-size:.74rem}
+    .terms-toc .toc-main a{color:var(--text);font-weight:700}
+  </style>
+  <link rel="alternate" hreflang="zh-Hant" href="https://sugo-girl.cv/platform-rules.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://sugo-girl.cv/platform-rules-zh-cn.html">
+  <link rel="alternate" hreflang="en" href="https://sugo-girl.cv/platform-rules-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://sugo-girl.cv/platform-rules.html">
+  <script src="assets/js/lang.js"></script>
+</head>
+<body class="terms-page" id="top">
+  <a class="skip-link" href="#pr-1">跳到平台规范内容</a>
+  <header class="terms-topbar">
+    <div class="container terms-topbar__inner">
+      <a class="brand" href="index-zh-cn.html" aria-label="萤火虫SUGO Girl — 回首页">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true"><img src="assets/img/sugo-logo.png" alt="" width="40" height="40"></span>
+        <span class="brand__name">萤火虫<em>SUGO Girl</em></span>
+      </a>
+      <div class="terms-nav"><a class="btn btn--ghost btn--sm" href="index-zh-cn.html">← 回首页</a><a class="btn btn--lime btn--sm" href="index-zh-cn.html#apply">立即应征 <span aria-hidden="true">→</span></a></div>
+    </div>
+  </header>
+  <main class="terms-main">
+    <div class="container">
+      <header class="terms-head">
+        <span class="terms-kicker">LEGAL · PLATFORM RULES</span>
+        <h1 class="terms-title">SUGO 平台规范</h1>
+        <p class="terms-updated">本规范会依 SUGO 官方公告更新，请以官方页面为准。</p>
+      </header>
+      <div class="terms-layout">
+        <nav class="terms-toc" aria-label="平台规范目录">
+          <p class="terms-toc__title">规范目录</p>
+          <ol>
+          <li class="toc-main"><a href="#pr-1">一、总则</a></li>
+          <li class="toc-main"><a href="#pr-2">二、开播违规管理办法</a></li>
+          <li class="toc-sub"><a href="#pr-3">（一）违规行为</a></li>
+          <li class="toc-sub"><a href="#pr-4">（二）处罚规则说明</a></li>
+          <li class="toc-main"><a href="#pr-5">三、附则</a></li>
+          </ol>
+        </nav>
+        <article class="terms-body">
+<p>欢迎您使用SUGO，SUGO一直致力于为广大用户提供一个健康、和谐、开放、友爱的分享平台。</p><p>请注意，要加入SUGO，您必须年满18周岁或者符合您所在国家/地区成年人的年龄要求。</p><p>为加强对SUGO平台的管理，营造规范、平等、积极的网路空间，给广大用户一个更好的交流环境，SUGO特制定本规范，本规范是SUGO用户协议不可分割的一部分，与SUGO用户协议具备同等法律效力，请大家遵守本规范，共同维护SUGO的直播环境。</p><h2 id="pr-1">一、总则</h2><p>本规范适用于平台内所有开播房间、所有开播者以及透过使用连麦、评论等各种方式加入到他人开播房间或其他类似功能范围内的所有用户（下称 「开播者」），所有开播者都对其房间的内容、秩序等承担责任。</p><p>平台开播者在开播过程中应严格遵守其所在国家/地区的法律法规要求以及平台协议及规则要求（包括但不限于《用户协议》、《隐私政策》、《社区公约》等）。</p><p>若开播者有出现违反本规范/或其他平台规则要求之一的，平台有权视违规情节严重程度予以不同程度的处罚操作，包括但不限于：警告、中断开播、关闭开播权限、限制开播功能、封禁帐号以及平台规则规定的其他处罚操作。</p><h2 id="pr-2">二、开播违规管理办法</h2><h3 id="pr-3">（一）违规行为</h3><p>1.暴力与犯罪行为</p><p>平台坚决反对各种形式的暴力，禁止用户利用平台的服务煽动、宣扬或美化暴力，严禁用户利用平台服务组织或参与意图造成人员伤亡、重大财产损失、公共设施损坏、社会秩序混乱等严重的暴力活动。平台禁止用户发布煽动、描述或展示可能给他人造成人身伤害、财产损失，或可能对公共安全和秩序、社会管理秩序等造成威胁或伤害的行为的内容。</p><p>2.时政有害及不实讯息</p><p>平台严禁用户利用平台发布违反法律法规规定、危害国家安全、损害政府和国家、民族尊严与形象的时政有害及不实讯息。时政类讯息是指有关政治、经济、军事、外交等社会公共事务以及有关社会突发事件的讯息。平台根据相关法律法规对时政类讯息进行治理。</p><p>用户发布涉及国内外时事、公共政策、社会事件的相关内容时，如是自行制作、传播的，需添加拍摄时间、地点，如是引用其他用户所发布内容的，需添加引用来源，以帮助用户判断事件真实性和时效性。</p><p>3.侵犯人身权益</p><p>平台欢迎用户发布心理健康相关的有益探讨和科学研究内容，但是禁止制作、发布或传播任何展示、宣扬、诱导、鼓励、组织或教唆自杀和自残的内容，或者任何泄漏自杀或自残受害者或幸存者身分并攻击他们的负面内容。禁止用户进行自杀或自残的直播。</p><p>平台严厉打击各类侵犯用户人身权益的现象，严格治理各类透过文字、图片、影片等内容形式对个人或群体进行辱骂攻击、侮辱诽谤、恶意揣度、侵犯名誉、曝光隐私、人肉搜索等网络暴力行为，坚决抵制各类侵犯用户合法权益的行为。</p><p>4.违法与不良内容</p><p>坚决抵制用户利用平台的服务，制作、发布、传播淫秽、色情、暴力、歧视及仇恨性言论等侵害他人权益的违法内容，或者血腥、惊悚、过度夸张等给用户造成观感不适或负面生理、心理冲击的内容。</p><p>5.违反公序良俗</p><p>除了禁止发布违反法律法规的内容或实施违反违法犯罪的行为外，平台也拒绝用户发布违反公序良俗的内容或实施违背公序良俗的行为，特别是不当内容和色情内容，包括但不限于：</p><p><span>- 与未成年人约会有关的内容；</span><span>- 与有偿陪伴、约会或性行为相关的内容；</span><span>- 与剥削性约会、邮购配偶、欺骗性约会服务相关的内容；</span><span>- 与勾搭约会、一夜情、换偶约会、婚外情约会或出轨服务相关的内容；</span><span>- 性恋物约会等特殊癖好相关的内容；</span><span>- 裸露、部分裸露或挑逗性等相关的内容；</span><span>- 少儿不宜、血腥暴力等不当内容。</span></p><p>6.违反智慧财产权</p><p>6.1 平台高度重视智慧财产权保护，尊重原创，鼓励用户创作有价值的作品。为此，平台一方面保障用户对自己作品享有的智慧财产权，另一方面也严格要求用户不应上传侵犯他人智慧财产权的作品。如果用户在平台上传侵犯他人智慧财产权的内容，平台将根据相关法律法规要求进行处理。</p><p>6.2 平台禁止发布、传播以下侵犯他人智慧财产权的内容或实施以下侵犯他人智慧财产权的行为：</p><p><span>（1）未经许可，非法使用他人拥有智慧财产权的内容，包括但不限于文字作品、影音作品、商标等；</span><span>（2）冒用他人名义发布他人拥有智慧财产权的内容；</span><span>（3）其他任何侵犯第三方智慧财产权等合法权益的行为；</span></p><p>用户在平台上发布的所有原创内容和讯息都归用户所有，用户可以透过隐私和应用设置控制这些内容和讯息的分享方式。但是用户在分享内容之前，须确保拥有发布和分享这些内容的权利，不能侵犯他人合法享有的著作权、商标权等合法权益。</p><p>7.侵害未成年人权益</p><p>我们致力于确保平台上未成年人用户的安全与健康，严禁任何人利用平台服务实施虐待、伤害、危害或恶意利用未成年人或者对未成年人灌输错误价值观的行为，严禁发布危害未成年人身心健康的内容。</p><p>7.1 严禁未成年人直播以及传播不利于未成年人身心健康的内容，包括但不限于：</p><p>7.1.1 未成年人直播行为，包括但不限于：</p><p><span>（1）未成年人出镜开播；</span><span>（2）未成年人不露脸直播；</span><span>（3）引导、利用未成年人参与直播；</span><span>（4）成年人和未成年人共同出镜直播；</span><span>（5）拍摄未成年人使其出镜；</span></p><p>7.1.2 针对未成年人的掠夺性行为，包括但不限于：</p><p><span>（1）针对未成年人的不当互动（例如抚摸或爱抚）；</span><span>（2）诱骗未成年人（例如，在网上结交未成年人以达到与该未成年人在线上或线下进行性接触以及/或者与其交换色情照片的目的）；</span><span>（3）将未成年人性欲化（例如，描绘、鼓动或宣扬对未成年人进行性虐待的图像，或是以可能导致未成年人遭到性剥削的方式描绘未成年人的内容）；</span><span>（4）性勒索（例如，透过真实或声称拥有的未成年人私密照来威胁或勒索未成年）；</span><span>（5）拐卖未成年人（例如，为达到商业性剥削目的而宣传或引诱未成年人）。</span></p><p><span>7.2 严禁引导、诱导未成年人进行直播打赏、储值消费，接收未成年人打赏等行为；</span><span>7.3 严禁展示未成年人色情内容，包括但不限于未成年人性行为、猥亵未成年人、特写展示、不当展示未成年人敏感部位或其他有色情意图的亲密行为；</span><span>7.4 严禁宣扬或鼓励未成年人从事违法犯罪活动；</span><span>7.5 严禁展示、宣扬未成年人不良导向的内容，包括但不限于厌学弃学、早恋、抽烟、喝酒等；</span><span>7.6 严禁展示、宣扬未成年妈妈、未成年人怀孕、未成年人堕胎等畸形、不健康的婚恋观；</span><span>7.7 严禁展示、宣扬危害未成年人生命健康的内容，包括但不限于殴打、辱骂、虐待、体罚未成年人，以及展示、传播校园霸凌相关内容；</span><span>7.8 严禁披露未成年人个人隐私或有损未成年人人格尊严的内容；</span><span>7.9 严禁诱导未成年人参加不良组织、影响其正常学习/休息的活动等；</span><span>7.10 其他可能危害未成年人人身安全和健康的内容。</span></p><p>8.虚假与不诚信行为</p><p><span>8.1 平台禁止用户实施作弊行为或发布意图欺骗、误导用户来提高浏览量的垃圾内容。</span><span>8.2 平台禁止用户发布违反法律法规的服务与交易的内容。</span><span>8.3 平台禁止用户透过欺骗、诱导等方式将其他用户引导至可能危及用户人身权益及财产安全的第三方平台。</span><span>8.4 平台禁止用户利用平台服务，透过欺骗性手段骗取其他用户信任或将其他用户引导至其他站外平台进行诈骗；禁止用户透过各类欺骗性的行为或手段骗取互动和流量。平台会积极配合执法及司法机关的行动，打击平台上的诈骗行为。</span></p><p>9.危害平台秩序与安全</p><p>9.1 平台抵制和打击各类破坏平台秩序、危害平台网络安全的行为：</p><p><span>（1）平台禁止任何恶意损害平台权益、扰乱平台正常运营秩序的内容或行为：</span><span>（2）未经平台授权擅自使用SUGO商标、标志或其他智慧财产权的；</span><span>（3）未经平台认证假冒、仿冒SUGO官方帐号或SUGO工作人员的；</span><span>（4）未经平台授权擅自使用SUGO名义宣传推广帐号或其他营销活动的；</span><span>（5）组织、煽动、引导不特定多数用户在平台或在平台之外以某种方式进行恶意检举举报的；</span><span>（6）其他恶意损害平台权益、扰乱平台正常运营秩序的内容或行为。</span></p><p>9.2 平台禁止任何有损平台服务安全性与可靠性的内容或行为：</p><p><span>（1）入侵SUGO网站、应用程式或相关网络，或绕过包括但不限于限制用户存取权在内的平台功能设计或防护措施；</span><span>（2）散布含有病毒、特洛伊木马、电脑蠕虫、逻辑炸弹或其他恶意或有害内容的讯息；</span><span>（3）对平台进行修改、改编、翻译、反向工程、反向汇编、反向编译或创造任何基于平台的衍生产品（包括任何程式、网页、表格或档案），或尝试复现平台中内嵌的任何源代码、算法、方法或技术；</span><span>（4）使用自动脚本从平台批量收集讯息、撷取资料；</span><span>（5）其他侵犯及威胁平台网络安全的内容或行为。</span></p><h3 id="pr-4">（二）处罚规则说明</h3><p><span>1.若开播者出现上述违规行为，平台会依据违规情况及违规次数，对直播人员帐号和/或相应直播间进行警告、中断直播、限制直播功能、关闭直播权限、封号等处罚。若对平台基于本规范作出的处理有任何异议的，主播可于违规处罚后向平台提起申诉。</span><span>2.用户可使用「举报」功能对违规的直播人员进行举报，平台核实后会立即对违规行为进行处理，如果发现用户的举报是恶意行为，平台也将进行相应的处理。</span></p><h2 id="pr-5">三、附则</h2><p>请充分理解平台制定本规范的初衷，不要试图利用本规范无法穷举所有具体违规情形的局限性，违背本规范的基本原则，规避平台的监督和管理、处罚措施。</p><p>直播结束不代表平台管理结束，针对平台回查发现或用户举报的直播人员历史违规行为，平台有权进行追溯处罚。</p><p>平台有权按照本规范对直播人员的违规行为进行处罚，如违规行为同时违反了法律法规，平台还将保存相关讯息资料，并向监管机关主动上报。</p><p>当平台认为有必要时，平台有权单方修改本规范内容，相关内容变更后将透过本规范页面提前合理的期限进行更新公示，直播人员可随时查看；如直播人员在本规范更新生效后继续使用平台提供的直播等服务，即视为直播人员已接受修改后的规范；如直播人员不接受修改后的相关内容，应当立即停止使用平台提供的直播等服务。</p>
+        </article>
+      </div>
+      <div class="terms-source">
+        <span>规范内容转载自 SUGO 官方繁体版；如有差异，以官方公告为准。</span>
+        <a href="https://www.sugo.live/platform-rules?lang=zh-TW" target="_blank" rel="noopener">查看官方原文 ↗</a>
+      </div>
+      <div class="terms-end">
+        <span>© 2026 萤火虫SUGO Girl · <a href="terms-zh-cn.html">SUGO 服务协议</a> · <a href="privacy-policy-zh-cn.html">隐私政策</a> · <a href="child-safety-zh-cn.html">儿童安全政策</a> · <a href="community-guidelines-zh-cn.html">社区公约</a></span>
+        <a class="btn btn--lime btn--sm" href="index-zh-cn.html#apply">我要应征 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SUGO Community Guidelines | Firefly SUGO Girl</title>
+  <meta name="description" content="SUGO Community Guidelines: community rules, serious and general violations, penalty types, and self-service appeals.">
+  <meta name="theme-color" content="#050806">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/img/sugo-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .terms-topbar{position:sticky;top:0;z-index:30;background:rgba(5,8,6,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .terms-topbar__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+    .terms-topbar .brand{display:flex;align-items:center;gap:9px;min-width:0}
+    .terms-main{padding:40px 0 64px}
+    .terms-head{padding:6px 0 30px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+    .terms-kicker{font-family:var(--font-latin);font-size:.68rem;letter-spacing:.24em;color:var(--lime)}
+    .terms-title{font-size:clamp(2.4rem,6vw,4.7rem);line-height:1.05;margin:12px 0 12px}
+    .terms-updated{color:var(--muted);font-size:.8rem;margin:0}
+    .terms-layout{display:grid;grid-template-columns:minmax(200px,270px) minmax(0,1fr);gap:40px;align-items:start}
+    .terms-toc{position:sticky;top:105px;max-height:calc(100vh - 130px);overflow:auto;border:1px solid var(--line);border-radius:18px;padding:18px 18px 10px;background:rgba(255,255,255,.015)}
+    .terms-toc__title{font-size:.68rem;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+    .terms-toc ol{list-style:none;margin:0;padding:0}
+    .terms-toc a{display:block;padding:6px 0;font-size:.78rem;line-height:1.45;color:var(--text-soft);border-bottom:1px solid rgba(214,255,181,.06)}
+    .terms-toc a:hover{color:var(--lime)}
+    .terms-body{border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,52px);background:linear-gradient(165deg,rgba(255,255,255,.035),rgba(255,255,255,.005))}
+    .terms-body h2{margin:44px 0 18px;padding-top:26px;border-top:1px solid var(--line);font-size:clamp(1.25rem,2vw,1.75rem);line-height:1.3;color:var(--lime);scroll-margin-top:110px}
+    .terms-body h2:first-child{margin-top:0;padding-top:0;border-top:0}
+    .terms-body p{margin:0 0 15px;color:var(--text-soft);font-size:.9rem;line-height:1.9}
+    .terms-body b{color:var(--text);font-weight:700}
+    .terms-body a{color:var(--lime);text-decoration:underline;text-underline-offset:2px;word-break:break-word}
+    .terms-body ul{margin:0 0 16px;padding-left:1.3em;color:var(--text-soft);font-size:.9rem}
+    .terms-source{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;font-size:.78rem;color:var(--muted)}
+    .terms-source a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+    .terms-end{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+    @media (max-width:960px){.terms-layout{grid-template-columns:1fr;gap:24px}.terms-toc{position:static;max-height:240px}.terms-main{padding-top:28px}}
+    @media (max-width:600px){.terms-topbar__inner{padding:12px 0}.terms-title{font-size:2.25rem}.terms-body{padding:22px 18px}.terms-body p{font-size:.86rem}.terms-head .btn--sm{display:none}}
+  </style>
+    <style>
+    .terms-body h3{margin:30px 0 12px;font-size:clamp(1.08rem,1.8vw,1.35rem);line-height:1.45;color:var(--text);scroll-margin-top:110px}
+    .terms-body li{margin:4px 0}
+    .guide-lead{border-left:3px solid var(--lime);background:rgba(204,255,63,.06);border-radius:0 14px 14px 0;padding:16px 22px;margin:0 0 30px}
+    .guide-lead ul{margin:0}
+    .terms-toc .toc-sub a{padding-left:10px;font-size:.74rem}
+    .terms-toc .toc-main a{color:var(--text);font-weight:700}
+  </style>
+  <link rel="alternate" hreflang="zh-Hant" href="https://sugo-girl.cv/community-guidelines.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://sugo-girl.cv/community-guidelines-zh-cn.html">
+  <link rel="alternate" hreflang="en" href="https://sugo-girl.cv/community-guidelines-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://sugo-girl.cv/community-guidelines.html">
+  <script src="assets/js/lang.js"></script>
+</head>
+<body class="terms-page" id="top">
+  <a class="skip-link" href="#cg-1">Skip to community guidelines content</a>
+  <header class="terms-topbar">
+    <div class="container terms-topbar__inner">
+      <a class="brand" href="index-en.html" aria-label="Firefly SUGO Girl — Back to home">
+        <span class="brand__mark brand__mark--logo" aria-hidden="true"><img src="assets/img/sugo-logo.png" alt="" width="40" height="40"></span>
+        <span class="brand__name">Firefly<em>SUGO Girl</em></span>
+      </a>
+      <div class="terms-nav"><a class="btn btn--ghost btn--sm" href="index-en.html">← Back to home</a><a class="btn btn--lime btn--sm" href="index-en.html#apply">Apply Now <span aria-hidden="true">→</span></a></div>
+    </div>
+  </header>
+  <main class="terms-main">
+    <div class="container">
+      <header class="terms-head">
+        <span class="terms-kicker">LEGAL · COMMUNITY GUIDELINES</span>
+        <h1 class="terms-title">SUGO Community Guidelines</h1>
+        <p class="terms-updated">Note: These rules are updated from time to time as the SUGO community and platform evolve.</p>
+      </header>
+      <div class="terms-layout">
+        <nav class="terms-toc" aria-label="Community Convention Contents">
+          <p class="terms-toc__title">Guidelines contents</p>
+          <ol>
+          <li class="toc-main"><a href="#cg-1">Community Rules</a></li>
+          <li class="toc-sub"><a href="#cg-2">Serious Violations</a></li>
+          <li class="toc-sub"><a href="#cg-3">General Violations</a></li>
+          <li class="toc-main"><a href="#cg-4">Penalties and Appeals</a></li>
+          <li class="toc-sub"><a href="#cg-5">Penalty Types</a></li>
+          <li class="toc-sub"><a href="#cg-6">Self-Service Appeals</a></li>
+          </ol>
+        </nav>
+        <article class="terms-body">
+<div class="guide-lead">
+<ul><li>To strengthen SUGO community management and build a healthy, harmonious social platform, SUGO reserves the right to handle violating content and behavior.</li><li>SUGO users must comply with both the relevant laws and regulations of their country and SUGO's rules; otherwise, they will be penalized. These rules apply to community content including but not limited to livestreams, voice rooms, and posts.</li><li>SUGO reserves the right of final interpretation for all rules.</li></ul>
+</div><h2 id="cg-1">Community Rules</h2><h3 id="cg-2">Serious Violations</h3><p>Activities that endanger local public order, laws, etc. are strictly prohibited, including but not limited to:</p><ul><li>Endangering national security or harming national interests;</li><li>Inciting ethnic or racial hostility, hatred, or discrimination;</li><li>Insulting religious policy, inciting religious conflict, disturbing social order, participating in illegal assemblies, or violating moral standards;</li><li>Distributing violent or terrorist content or inciting crime.</li></ul><p>Spreading terrorism or extremism or promoting war is strictly prohibited</p><ul><li>Promoting such organizations/individuals, their acts, or their "deeds" and expressing support;</li><li>Raising funds, recruiting people, or seeking support for any of the above organizations or individuals or any activities they conduct;</li><li>Praising, supporting, or glorifying incidents identified as terrorist attacks, mass murder, serial murder, or serious organized crime;</li><li>Supporting, glorifying, or commemorating dangerous individuals and organizations or related activities;</li><li>Derivative videos, games, and other works based on or referencing real events involving such organizations, individuals, or activities</li></ul><p>Gambling scams and fraud are strictly prohibited, including but not limited to:</p><ul><li>Posting fraudulent information, such as impersonating official customer service or legitimate websites, or using text messages, in-app DMs, or links to claim false prize wins, or otherwise engaging in fraud;</li><li>Providing information about gambling platforms or gambling-related services, such as gambling platform links, currency traders, brokers, or in-game currency buyback services;</li><li>Gambling-related content such as gambling tips or equipment, including slot machines and marked cards;</li><li>Fraud against users, such as free giveaways that scam postage fees, fake free pet adoptions, or fake free raffles.</li></ul><p>Content that endangers life or safety is strictly prohibited, including but not limited to:</p><ul><li>Content showing real murder or the torture and killing of protected animals in various regions;</li><li>Content showing real acts of terror, extreme crimes, or physical or mental abuse;</li><li>Content that incites, assists, induces, instructs, encourages, threatens, or guides others to commit suicide or self-harm;</li><li>Content sharing or teaching information, strategies, methods, or instructions for suicide or self-harm;</li><li>Inducing or coercing others to take part in challenges, games, or other activities involving suicide or self-harm;</li><li>Content arranging or calling on others to commit suicide or self-harm together;</li><li>Content requesting help for oneself or others to commit suicide or self-harm;</li><li>Provoking or egging someone on to immediately attempt suicide or self-harm when they express suicidal intent;</li><li>Content that uses psychological suggestion to encourage or drive others toward suicide or self-harm;</li><li>Other content or behavior that may prompt imitation or reinforce suicidal or self-harm intent in others</li></ul><p>Sexual content and exposing sensitive body parts of a sexual nature in any manner are strictly prohibited, including but not limited to:</p><ul><li>Content that directly exposes genitalia or deliberately depicts or focuses on sexual body parts;</li><li>Content where private parts are uncovered and covered only by limbs, or where clothing is worn but deliberately wetted for a suggestive effect;</li><li>Content that invades privacy, such as wardrobe malfunctions, voyeuristic footage, or accidental exposure;</li><li>Spreading pornographic or morally offensive text, audio, video, or livestream content, including but not limited to suggestive conversations or simulated sex acts;</li><li>Spreading information about improper sexual relationships that harms public morals or violates ethical norms;</li><li>Illegal advertisements for sexual drugs;</li><li>Recommending obscene or pornographic websites or content;</li><li>Posting distorted relationship content such as pedophilia or incest;</li><li>Content involving paid companionship, sex work, or pornographic services;</li><li>Content involving exploitative dating, mail-order spouses, deceptive dating, or fetish dating;</li><li>Content involving hookups, one-night stands, partner swapping, extramarital affairs, or cheating services;</li><li>Posting or spreading other obscene or pornographic content.</li></ul><p>Using the platform for fraud or illegal transactions is prohibited, including but not limited to:</p><ul><li>Illegal currency trading, fraud, or scams;</li><li>Holding events in the name of the platform without permission;</li><li>Using official materials without authorization, including but not limited to avatars and profile information;</li><li>Using SUGO trademarks, logos, or other SUGO intellectual property without the platform's authorization;</li><li>Impersonating SUGO official accounts or SUGO staff without platform verification to profit;</li><li>Using SUGO's name without platform authorization to promote accounts or other profit-making activities;</li><li>Organizing, inciting, or directing the general public to make malicious complaints or reports on or off the platform in order to profit;</li><li>Using automated programs to illegally obtain platform earnings or otherwise maliciously harm platform interests and disrupt normal operations for profit</li></ul><p>Minors livestreaming and any content harmful to minors' physical or mental health are strictly prohibited, including but not limited to:</p><ul><li>Minors livestreaming, including but not limited to: minors appearing on camera, minors livestreaming without showing their face, guiding or using minors to take part in livestreams, adults and minors appearing on camera together, or filming minors to have them appear on camera;</li><li>Guiding or inducing minors to tip or top up during livestreams, or accepting tips from minors;</li><li>Showing sexual content involving minors, including but not limited to sexual acts with minors, molestation of minors, close-up displays, improper display of minors' private parts, or other intimate acts with sexual intent;</li><li>Promoting or encouraging minors to engage in illegal or criminal activity;</li><li>Showing or promoting content that sets a bad example for minors, including but not limited to hating school or dropping out, underage romance, smoking, or drinking;</li><li>Showing or promoting distorted, unhealthy views of love and marriage, such as underage motherhood, pregnancy, or abortion;</li><li>Showing or promoting content that endangers minors' life or health, including but not limited to beating, verbal abuse, maltreatment, or corporal punishment of minors, as well as showing or spreading school bullying content;</li><li>Disclosing a minor's personal privacy or content that undermines a minor's dignity;</li><li>Inducing minors to join harmful organizations or take part in activities that disrupt their studies or rest;</li><li>Other content that may endanger a minor's personal safety or health.</li></ul><p>Strictly prohibited: involvement with banned items or activities, providing illegal services, or infringing on others' privacy or copyright</p><ul><li>Banned items, including but not limited to: drugs, controlled substances, firearms, restricted knives, protected cultural relics, and protected animals;</li><li>Banned activities, including but not limited to: pyramid schemes, organ trafficking, and trafficking of women and children;</li><li>Illegal services, including but not limited to: illegal medical services, illegal telecommunications services, forgery of various documents, provision of cheating tools or software, and private investigation;</li><li>Infringing on others' privacy, including but not limited to: disclosing someone's identity information, social connections, financial status, or personal secrets without their permission;</li><li>Infringing on others' copyright, including but not limited to: publishing someone's work without the copyright owner's permission; publishing a collaborative work as one's own without the co-authors' permission; putting one's name on someone else's work for personal fame or gain without having contributed to its creation; distorting or altering someone else's work; and plagiarizing someone else's work.</li></ul><p>Promoting competitors or posting or spreading content without platform permission that risks diverting traffic is strictly prohibited, including but not limited to:</p><ul><li>Posting commercial promotional event links or QR codes, links to buy or sell virtual accounts, or links that induce users to click without platform permission;</li><li>Posting other traffic-diverting information harmful to the platform's content ecosystem, such as third-party platform account details.</li></ul><h3 id="cg-3">General Violations</h3><ul><li>Smoking, drinking alcohol (including drunken behavior such as acting out or passing out), or livestreaming while driving is prohibited.</li><li>No remarks that slander, abuse, harass, or proposition others, or that violate local law or SUGO's rules</li><li>Sexually suggestive vulgar performances, gestures, or sounds, sexually suggestive music, and vulgar exposure are prohibited, including but not limited to: wearing underwear as outerwear or prominently exposing the breasts or buttocks.</li></ul><p>Note: Cases where the context makes them appropriate are not penalized, such as: wearing a swimsuit while swimming, or men shirtless while working out or boxing.</p><ul><li>Meaningless, passive livestreaming (such as leaving the stream idle for long periods) is prohibited</li><li>Unauthorized rebroadcasting of live performances or film and TV programs.</li><li>Spreading gory, violent, horrific, cruel, or other content that may cause sensory or psychological discomfort;</li><li>Promotional or sales-oriented advertising, such as posting ad-related information, promoting products from a personal shop, or posting membership drives, recruitment, or part-time job offers;</li><li>Content with sexual innuendo or flirtation that may evoke sexual associations;</li><li>Overly revealing clothing, such as women deliberately exposing cleavage or large areas of the chest, or men wearing clothing that overly accentuates sensitive body parts or otherwise exposing sensitive areas;</li><li>Any paid skill services, such as skill tutorials;</li><li>Mocking or making jokes about natural disasters, major accidents, or other tragedies;</li><li>Content that attacks or harasses others, such as verbal abuse, insults, deliberately provoking conflict (including inciting conflict between men and women), or intentional harassment;</li><li>Using vulgar language, displaying crude behavior, or promoting low-brow content;</li><li>Impersonating the official platform or using its name without permission to post false information, engage in prohibited activities, distort official information, misrepresent platform rules, or mislead other users;</li><li>Discrediting, slandering, or damaging the platform's reputation in any form, or posting false or malicious information about the platform on or off the platform;</li><li>Other conduct that violates platform rules, including but not limited to hosting livestreams on someone else's behalf, buying or selling accounts, promoting high-risk goods for others, or leaking platform trade secrets.</li></ul><h2 id="cg-4">Penalties and Appeals</h2><h3 id="cg-5">Penalty Types</h3><p>Official handling will be determined by a comprehensive assessment of factors such as the severity, timing, and party involved, including but not limited to:</p><ul><li>Restrict device login</li><li>Restrict account login</li><li>Restrict livestreaming</li><li>Restrict profile editing permissions</li><li>Restrict recommendations</li><li>Restrict posts and comments</li><li>Delete violating content</li><li>Other actions</li></ul><p>Note: Users who commit malicious violations—such as repeated or long-term violations, refusing to correct after multiple warnings or penalties, or committing multiple types of violations at once—will face heavier penalties based on the specifics (for example: adding days of suspension up to a permanent ban).</p><h3 id="cg-6">Self-Service Appeals</h3><p>Users who disagree with a penalty may appeal through the customer service channel.</p><p>Customer service feedback path: Profile - Settings - Online Customer Service</p>
+        </article>
+      </div>
+      <div class="terms-source">
+        <span>This Convention is reproduced from SUGO's official Traditional Chinese version; in case of discrepancy, the official announcement prevails.</span>
+        <a href="https://www.sugo.live/community-guidelines?lang=zh-TW" target="_blank" rel="noopener">View official original ↗</a>
+      </div>
+      <div class="terms-end">
+        <span>© 2026 Firefly SUGO Girl · <a href="terms-en.html">SUGO Terms of Service</a> · <a href="privacy-policy-en.html">Privacy Policy</a> · <a href="child-safety-en.html">Child Safety Policy</a> · <a href="platform-rules-en.html">Platform Rules</a></span>
+        <a class="btn btn--lime btn--sm" href="index-en.html#apply">Apply Now <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

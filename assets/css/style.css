@@ -1169,6 +1169,10 @@ body.lightbox-open{overflow:hidden}
   .float-chip--chat{top:89.7%}
 }
 
+.lang-pick{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted)}
+.lang-pick select{font:inherit;font-size:.72rem;color:var(--text-soft);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:3px 8px;cursor:pointer}
+.lang-pick select:hover,.lang-pick select:focus{color:var(--text);border-color:var(--line-strong)}
+
 /* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

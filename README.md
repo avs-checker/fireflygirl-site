@@ -126,3 +126,14 @@ fireflygirl/
 ## Go 版
 
 另附可獨立執行的 Go 單一執行檔版：`main.go`（`go:embed` 靜態站＋`net/http`＋SQLite），執行方式與對應關係見 `GO.md`。
+
+## 多語系自動切換
+
+網站支援繁體中文（預設）、簡體中文與英文，依瀏覽器語言自動切換：
+
+- 繁體：`index.html`、`terms.html` 等原檔
+- 简体：`index-zh-cn.html`、`terms-zh-cn.html` 等（OpenCC）
+- English：`index-en.html`、`terms-en.html` 等（`assets/js/app.en.js`）
+- 自動判斷：`assets/js/lang.js` 讀 `navigator.languages`；手動選單在 footer，選擇存 `localStorage['ff-lang-pref']`（`auto`＝清除記憶）
+- 每頁都有 `hreflang`（zh-Hant / zh-Hans / en / x-default）
+- 表單 `value`／`data-apply-type` 保持原始繁體值，Worker 驗證不受語言影響
