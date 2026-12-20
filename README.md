@@ -137,3 +137,7 @@ fireflygirl/
 - 自動判斷：`assets/js/lang.js` 讀 `navigator.languages`；手動選單在 footer，選擇存 `localStorage['ff-lang-pref']`（`auto`＝清除記憶）
 - 每頁都有 `hreflang`（zh-Hant / zh-Hans / en / x-default）
 - 表單 `value`／`data-apply-type` 保持原始繁體值，Worker 驗證不受語言影響
+
+### 發光小測驗
+
+3 題皆為 A 語聊／B 字聊／C 直播；多數決決定結果（聲音型／文字型／直播型），三題各選不同則為三棲型（CTA＝「三種都想了解」）。`data-quiz-answer` 值：`voice`、`text`、`live`。

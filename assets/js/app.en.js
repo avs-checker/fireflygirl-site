@@ -296,25 +296,34 @@
     var restart = $('#quizRestart');
     if (!steps.length || !result) return;
 
-    var index = 0, voice = 0, text = 0;
+    var index = 0, voice = 0, text = 0, live = 0;
 
     var RESULTS = {
-      voice: {
-        title: "Voice Firefly",
-        text: "Your light starts when you speak. You love using tone, stories, and quick wit to hold a room—a Voice Chat Host who never has to show their face could be the most comfortable stage for you.",
-        cta: "Apply as a Voice Chat Host", type: '語聊師'
-      },
-      text: {
-        title: "Text Firefly",
-        text: "Your light lives between the lines. You notice the little things, remember details, and take your time with a reply—a Text Chat Host who never needs to turn on the mic is just right for you.",
-        cta: "Apply as a Text Chat Host", type: '字聊師'
-      },
-      both: {
-        title: "Hybrid Firefly",
-        text: "You're at ease with both voice and text. You love jumping in to talk and also enjoy slowly getting to know someone through words—choose \"I'd like to learn about all three\" at your interview, and we'll help you find the most comfortable starting point.",
-        cta: "I'd like to learn about all three", type: '三種都想了解'
-      }
-    };
+  "voice": {
+    "title": "Voice Firefly",
+    "text": "Your light starts when you speak. You love using tone, stories, and quick wit to hold a room—a Voice Chat Host who never has to show their face could be the most comfortable stage for you.",
+    "cta": "Apply as a Voice Chat Host",
+    "type": "語聊師"
+  },
+  "text": {
+    "title": "Text Firefly",
+    "text": "Your light lives between the lines. You notice the little things, remember details, and take your time with a reply—a Text Chat Host who never needs to turn on the mic is just right for you.",
+    "cta": "Apply as a Text Chat Host",
+    "type": "字聊師"
+  },
+  "live": {
+    "title": "Live Firefly",
+    "text": "Your light is meant to be seen by a crowd. You love sharing, setting the mood, and the live, in-the-moment energy of a stream—going live is where you shine most naturally.",
+    "cta": "Apply as a Live Host",
+    "type": "直播"
+  },
+  "all": {
+    "title": "Three-mode Firefly",
+    "text": "Voice, text, or live—you can find your rhythm in all three. You like talking, taking your time over written replies, and sharing your light on stream—choose \"I'd like to learn about all three\" at your interview, and we'll help you find the most comfortable starting point.",
+    "cta": "I'd like to learn about all three",
+    "type": "三種都想了解"
+  }
+};
 
     function showStep(i) {
       steps.forEach(function (s, n) { s.hidden = n !== i; });
@@ -326,8 +335,8 @@
     }
 
     function showResult() {
-      var diff = Math.abs(voice - text);
-      var key = diff >= 3 ? (voice > text ? 'voice' : 'text') : 'both';
+      var top = Math.max(voice, text, live);
+      var key = top >= 2 ? (voice === top ? 'voice' : text === top ? 'text' : 'live') : 'all';
       var r = RESULTS[key];
       if (resultTitle) resultTitle.textContent = r.title;
       if (resultText) resultText.textContent = r.text;
@@ -348,7 +357,9 @@
     quiz.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-quiz-answer]') : null;
       if (!btn || !quiz.contains(btn)) return;
-      if (btn.dataset.quizAnswer === 'voice') voice += 1; else text += 1;
+      if (btn.dataset.quizAnswer === 'voice') voice += 1;
+      else if (btn.dataset.quizAnswer === 'live') live += 1;
+      else text += 1;
       index += 1;
       if (index < steps.length) showStep(index); else showResult();
     });

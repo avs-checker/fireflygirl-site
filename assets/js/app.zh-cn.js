@@ -296,25 +296,34 @@
     var restart = $('#quizRestart');
     if (!steps.length || !result) return;
 
-    var index = 0, voice = 0, text = 0;
+    var index = 0, voice = 0, text = 0, live = 0;
 
     var RESULTS = {
-      voice: {
-        title: '声音型萤火虫',
-        text: '你的光，从开口开始。你喜欢用语气、故事和即兴反应把人留在房间里——不露脸的语聊师，会是你最舒服的舞台。',
-        cta: '应征语聊师', type: '語聊師'
-      },
-      text: {
-        title: '文字型萤火虫',
-        text: '你的光，藏在字里行间。你善于观察、记得细节，也愿意慢慢回一句话——不用开麦的字聊师，正适合这样的你。',
-        cta: '应征字聊师', type: '字聊師'
-      },
-      both: {
-        title: '双栖型萤火虫',
-        text: '声音与文字，你都能自在一点。你既喜欢开口接话，也享受用文字慢慢理解一个人——面试时选「三种都想了解」，我们陪你找到最舒服的起点。',
-        cta: '三种都想了解', type: '三種都想了解'
-      }
-    };
+  "voice": {
+    "title": "声音型萤火虫",
+    "text": "你的光，从开口开始。你喜欢用语气、故事和即兴反应把人留在房间里——不露脸的语聊师，会是你最舒服的舞台。",
+    "cta": "应征语聊师",
+    "type": "語聊師"
+  },
+  "text": {
+    "title": "文字型萤火虫",
+    "text": "你的光，藏在字里行间。你善于观察、记得细节，也愿意慢慢回一句话——不用开麦的字聊师，正适合这样的你。",
+    "cta": "应征字聊师",
+    "type": "字聊師"
+  },
+  "live": {
+    "title": "直播型萤火虫",
+    "text": "你的光，适合被一群人看见。你喜欢分享、带动气氛，也享受直播间的即时互动——直播会是你最自在的舞台。",
+    "cta": "应征直播主播",
+    "type": "直播"
+  },
+  "all": {
+    "title": "三栖型萤火虫",
+    "text": "声音、文字、直播，你都能找到自己的节奏。你既喜欢开口接话，也享受用文字慢慢理解一个人，还想在直播间分享光芒——面试时选「三种都想了解」，我们陪你找到最舒服的起点。",
+    "cta": "三种都想了解",
+    "type": "三种都想了解"
+  }
+};
 
     function showStep(i) {
       steps.forEach(function (s, n) { s.hidden = n !== i; });
@@ -326,8 +335,8 @@
     }
 
     function showResult() {
-      var diff = Math.abs(voice - text);
-      var key = diff >= 3 ? (voice > text ? 'voice' : 'text') : 'both';
+      var top = Math.max(voice, text, live);
+      var key = top >= 2 ? (voice === top ? 'voice' : text === top ? 'text' : 'live') : 'all';
       var r = RESULTS[key];
       if (resultTitle) resultTitle.textContent = r.title;
       if (resultText) resultText.textContent = r.text;
@@ -348,7 +357,9 @@
     quiz.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest('[data-quiz-answer]') : null;
       if (!btn || !quiz.contains(btn)) return;
-      if (btn.dataset.quizAnswer === 'voice') voice += 1; else text += 1;
+      if (btn.dataset.quizAnswer === 'voice') voice += 1;
+      else if (btn.dataset.quizAnswer === 'live') live += 1;
+      else text += 1;
       index += 1;
       if (index < steps.length) showStep(index); else showResult();
     });
