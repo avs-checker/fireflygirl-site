@@ -49,7 +49,7 @@ fireflygirl/
 
 - **環繞頭像**：hero orb 外圍有 9 個圓形頭像（5 位女生＋ Gina 第 13 組第 8 張 `assets/img/girls/06.webp`＋ s11 第 5 張 `assets/img/girls/07.webp`＋ s5 第 6 張 `assets/img/girls/08.webp`＋ s7 第 3 張 `assets/img/girls/09.webp`）沿軌道 36 秒一圈旋轉；頭像反向保持正立，`prefers-reduced-motion` 時停轉。
 - **直播主播 floating chip**：hero orb 右上新增 `.float-chip--live` 框，文字「直播主播／展現才藝型」。
-- **職缺 floating chip 等距**：語聊師／直播主播／字聊師三框改為約 120° 的正三角配置（上左／上右／正下）。
+- **職缺 floating chip 等距**：語聊師／直播主播／字聊師三框改為約 120° 的正三角配置（上左／上右／正下），並向外移到不遮住圓圈；已移除 0 元浮動框。
 - **網站 Logo**：使用 SUGO 官方彩色 `assets/img/sugo-logo.png`（header/footer 品牌 icon、favicon、apple-touch-icon、JSON-LD logo）。
 - **Hero**：Canvas 螢火蟲粒子（滑鼠可輕輕推開光點）、旋轉環形文字、發光核心、浮動職缺小卡、四項數據亮點。hero 有「背景動效 開／關」按鈕（localStorage 記憶）；系統 reduce-motion 時預設靜止、可按鈕開啟，手機版粒子數與移動速度已加強。
 - **跑馬燈**：不簽約／不綁固定時數／一對一教學等關鍵訊息連續輪播。

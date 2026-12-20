@@ -283,8 +283,8 @@ button{font-family:inherit;color:inherit}
   display:grid;place-items:center;width:36px;height:36px;border-radius:10px;flex:none;
   background:rgba(204,255,63,.12);color:var(--lime);font-size:.9rem;
 }
-.float-chip--voice{left:0;top:22%}
-.float-chip--chat{left:50%;top:88%;translate:-50% 0;animation-delay:-2.5s}
+.float-chip--voice{left:-11%;top:16%}
+.float-chip--chat{left:50%;top:100%;translate:-50% 0;animation-delay:-2.5s}
 .float-chip--chat .float-chip__icon{background:rgba(255,210,90,.12);color:var(--amber)}
 .float-chip--zero{left:-3%;bottom:16%;animation-delay:-4s}
 
@@ -1134,7 +1134,7 @@ body.lightbox-open{overflow:hidden}
 @keyframes orb-girl-upright{from{transform:translate(-50%,-50%) rotate(var(--na))}to{transform:translate(-50%,-50%) rotate(calc(var(--na) - 360deg))}}
 @media (prefers-reduced-motion:reduce){.orb__girls,.orb__girl img{animation:none}}
 
-.float-chip--live{right:0;top:22%;animation-delay:-1.4s}
+.float-chip--live{right:-11%;top:16%;animation-delay:-1.4s}
 .float-chip--live .float-chip__icon{background:rgba(255,122,69,.14);color:var(--ember)}
 
 /* LINE QR code beside the official LINE block */
@@ -1156,6 +1156,18 @@ body.lightbox-open{overflow:hidden}
 .footer-col .footer-qr img{display:block;width:80px;height:80px;background:#fff;padding:4px;border-radius:8px;box-shadow:0 0 0 1px rgba(204,255,63,.3)}
 .footer-col .footer-qr span{font-size:.62rem;line-height:1.4;color:var(--muted)}
 .footer-col .footer-qr:hover span{color:var(--lime)}
+
+@media (min-width:981px) and (max-width:1439px){
+  .float-chip--voice{left:-4.5%;top:17%}
+  .float-chip--live{right:-4.5%;top:17%}
+  .float-chip--chat{top:95%}
+}
+
+@media (max-width:520px){
+  .float-chip--voice{left:-5.1%;top:17.2%}
+  .float-chip--live{right:-5.1%;top:17.2%}
+  .float-chip--chat{top:89.7%}
+}
 
 /* ---------- 20. Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
