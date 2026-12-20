@@ -8,12 +8,12 @@
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // ⚠️ 建好你自己的 D1 (fireflygirl-applications) 後，把 database_id 換成你的 ID（見 GIT_DEPLOY.md）
+  // Cloudflare D1 database (fireflygirl-applications) for Casiotr@gmail.com
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "fireflygirl-applications",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID",
+      "database_id": "f1aecd85-7106-41e4-aee4-088427172655",
       "migrations_dir": "cloudflare/migrations"
     }
   ],
