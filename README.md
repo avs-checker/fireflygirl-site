@@ -148,7 +148,7 @@ fireflygirl/
 
 ### 商店下載按鈕
 
-footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商店 badge（三語）：App Store 與 Google Play。連結：`https://apps.apple.com/tw/app/id1574436604`、`https://play.google.com/store/apps/details?id=com.voicemaker.android`。圖檔：`assets/img/app-store-badge.png`、`google-play-badge.png`（繁中/簡中）、`google-play-badge-en.png`（English）。
+footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商店 badge（三語）：App Store 與 Google Play。連結：`https://apps.apple.com/us/app/id1574436604`、`https://play.google.com/store/apps/details?id=com.voicemaker.android`。圖檔：`assets/img/app-store-badge.png`、`google-play-badge.png`（繁中/簡中）、`google-play-badge-en.png`（English）。
 
 ### signup-zh-cn 橫幅
 
