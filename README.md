@@ -165,7 +165,3 @@ footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商�
 ### 手機 footer QR
 
 ≤760px `.footer-contact` 改 `justify-content:flex-start;gap:28px`：390px QR 左邊由 294→217（往左 77px），桌面維持 space-between。
-
-### 手機 apply 區 LINE QR
-
-≤600px `.apply-line` 改 `grid-template-columns:max-content minmax(0,1fr)`、`.apply-line__qr` 加 `justify-self:start`：390px QR 左邊由 265→153（往左約 112px），文字欄縮成內容寬；≤600px 以外維持原本右側版面。
