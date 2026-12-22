@@ -1222,3 +1222,7 @@ body.lightbox-open{overflow:hidden}
   .vc-hero__cta{width:100%;text-align:center}
   .vc-hero__stores img{height:40px}
 }
+
+@media (max-width:760px){
+  .footer-contact{justify-content:flex-start;gap:28px}
+}
