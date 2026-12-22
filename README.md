@@ -157,3 +157,7 @@ footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商�
 ### signup-zh-cn 官方風 hero
 
 `signup-zh-cn.html` 最上方加入 `vc-hero`：SUGO 速聊 h1＋官方介紹文案＋「成为主播」CTA（→ m-share.sugo.com/s/HdDeYD）＋App Store/Google Play 徽章＋手機 App 截圖。素材：`voicemaker-hero-bg.webp`、`sugo-app-phone.webp`；≤900px 單欄。原三步註冊教學改用 h2 保留。
+
+### 手機 footer
+
+≤560px 的 `.footer-top` 改為兩欄（探索／工作型態並排，品牌與聯絡我們仍全寬），`.footer-col` gap 7px、lang-pick nowrap；390px footer 高度約 1150→884px。

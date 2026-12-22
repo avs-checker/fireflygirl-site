@@ -913,8 +913,11 @@ input[type="number"]::-webkit-inner-spin-button{opacity:.4}
   .job__foot .btn{width:100%}
   .quiz__opt-arrow{display:none}
   .apply-success__actions .btn{width:100%}
-  .footer-top{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:22px 18px}
+  .footer-col{gap:7px;min-width:0}
+  .footer-col a{overflow-wrap:anywhere}
   .footer-bottom__tag{display:none}
+  .lang-pick{white-space:nowrap}
 }
 
 
