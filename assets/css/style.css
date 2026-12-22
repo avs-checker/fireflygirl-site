@@ -1156,7 +1156,8 @@ body.lightbox-open{overflow:hidden}
 .apply-line__qr img{display:block;width:92px;height:92px;background:#fff;padding:4px;border-radius:10px;box-shadow:0 0 0 1px rgba(204,255,63,.3),0 0 20px rgba(204,255,63,.12)}
 .apply-line__qr:hover{color:var(--text)}
 @media (max-width:600px){
-  .apply-line__qr{grid-row:1;align-self:start}
+  .apply-line{grid-template-columns:max-content minmax(0,1fr)}
+  .apply-line__qr{grid-row:1;align-self:start;justify-self:start}
   .apply-line__actions{grid-column:1/-1}
 }
 
