@@ -1193,3 +1193,26 @@ body.lightbox-open{overflow:hidden}
   .ticker__track{animation:none;transform:none}
   .orb__orbit,.orb__ring--2{animation:none}
 }
+
+/* ---------- SUGO signup hero (zh-CN) ---------- */
+.vc-hero{background:#00c637 url("../img/voicemaker-hero-bg.webp") center/cover no-repeat;color:#fff;overflow:hidden}
+.vc-hero__inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,310px);align-items:center;gap:44px;padding-top:42px;padding-bottom:36px;min-height:560px}
+.vc-hero__copy{display:flex;flex-direction:column;align-items:flex-start}
+.vc-hero__title{margin:0 0 18px;font-size:clamp(3rem,5vw,4.3rem);line-height:1.1;font-weight:900;letter-spacing:-.01em;color:#fff}
+.vc-hero__desc{margin:0;max-width:45em;font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.85;color:#fff}
+.vc-hero__cta{display:inline-block;margin-top:32px;padding:12px 32px;background:#02150a;color:#fff;font-size:1.05rem;font-weight:700;border-radius:2px;text-decoration:none}
+.vc-hero__cta:hover{background:#062a14;transform:translateY(-1px);color:#fff}
+.vc-hero__stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.vc-hero__stores a{display:block;border-radius:6px}
+.vc-hero__stores img{display:block;height:46px;width:auto;border-radius:6px}
+.vc-hero__phone{justify-self:end;width:100%;max-width:310px}
+.vc-hero__phone img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 46px rgba(0,0,0,.32))}
+@media (max-width:900px){
+  .vc-hero__inner{grid-template-columns:1fr;min-height:0;gap:26px;padding-top:30px;padding-bottom:34px}
+  .vc-hero__phone{max-width:270px;margin:0 auto}
+}
+@media (max-width:520px){
+  .vc-hero__title{font-size:2.7rem}
+  .vc-hero__cta{width:100%;text-align:center}
+  .vc-hero__stores img{height:40px}
+}

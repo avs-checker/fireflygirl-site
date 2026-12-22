@@ -153,3 +153,7 @@ footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商�
 ### signup-zh-cn 橫幅
 
 `signup-zh-cn.html` 標題下、三步流程上加入 `assets/img/signup-zh-cn-promo.webp`（800×400「SUGO 速聊 字聊師招募」）；`.signup-promo` 最大 800px 置中、手機 100% 寬。
+
+### signup-zh-cn 官方風 hero
+
+`signup-zh-cn.html` 最上方加入 `vc-hero`：SUGO 速聊 h1＋官方介紹文案＋「成为主播」CTA（→ m-share.sugo.com/s/HdDeYD）＋App Store/Google Play 徽章＋手機 App 截圖。素材：`voicemaker-hero-bg.webp`、`sugo-app-phone.webp`；≤900px 單欄。原三步註冊教學改用 h2 保留。
