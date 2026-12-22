@@ -145,3 +145,7 @@ fireflygirl/
 ### 註冊教學（獨立頁）
 
 獨立頁：`signup.html`（繁中）、`signup-zh-cn.html`、`signup-en.html`；主選單與 footer 連到對應語系頁。三步：下載／開啟 SUGO → 註冊成功後看系統訊息 → 點「加入公會」；附邀請碼 BXSLNF、下載連結與手動綁定路徑（我的 → 邀請好友 → 輸入邀請碼）。頁面使用 terms 頁的 topbar 版型並有 hreflang；首頁已移除 #signup section，quiz 08、apply 09。
+
+### 商店下載按鈕
+
+footer「聯絡我們」下方新增兩個商店 badge（三語）：App Store 與 Google Play。連結：`https://apps.apple.com/tw/app/id1574436604`、`https://play.google.com/store/apps/details?id=com.voicemaker.android`。圖檔：`assets/img/app-store-badge.png`、`google-play-badge.png`（繁中/簡中）、`google-play-badge-en.png`（English）。
