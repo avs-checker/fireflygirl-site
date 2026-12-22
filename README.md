@@ -160,4 +160,4 @@ footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商�
 
 ### 手機 footer
 
-≤560px 的 `.footer-top` 改為兩欄（探索／工作型態並排，品牌與聯絡我們仍全寬），`.footer-col` gap 7px、lang-pick nowrap；390px footer 高度約 1150→884px。
+≤760px 手機 footer：探索／工作型態並排在最前，之後才是品牌區（logo／標語／2026／商店徽章），最後聯絡我們；桌面維持品牌最前。≤560px 兩欄、`.footer-col` gap 7px、lang-pick nowrap；390px footer 高度約 1150→884px。

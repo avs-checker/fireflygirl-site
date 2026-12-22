@@ -834,6 +834,9 @@ input[type="number"]::-webkit-inner-spin-button{opacity:.4}
 }
 
 @media (max-width:760px){
+  .footer-top > .footer-col{order:1}
+  .footer-brand{order:2}
+  .footer-top > .footer-col--contact{order:3}
   html{scroll-padding-top:80px}
   body{padding-bottom:70px}
   .hero{padding-top:156px;padding-bottom:34px}
