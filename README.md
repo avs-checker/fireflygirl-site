@@ -1,72 +1,198 @@
 # 螢火蟲SUGO Girl｜招募網站
 
-以「暗夜裡的螢火蟲光」為主視覺的招募 one-page 網站。內容結構參考 [羽你學苑](https://yuni-family.netlify.app/?go=top)（語聊師／字聊師招募、主播政策、新人流程、FAQ、面試表單），視覺節奏參考 [JDI 脈動傳媒](https://jdi-pulse.com/)（深色底、大字、圓角卡片、發光強調色、跑馬燈、編號 section）。
+招募字聊師、語聊師與直播主播的 one-page 網站。視覺為深色底＋螢火蟲黃綠光，主要招募頁為繁體／簡體／English 三語系；另有獨立的註冊教學頁與 5 個法務頁。
 
-## 快速預覽
+- **線上**：https://sugo-girl.cv/
+- **GitHub**：https://github.com/avs-checker/fireflygirl-site（private，`main`）
+- **架構**：Cloudflare Workers＋Static Assets＋D1（不需要 VPS）
+- **最後整理**：2026-12-30
+
+## 文件導覽
+
+| 文件 | 內容 |
+|---|---|
+| [README.md](README.md) | 本文件：專案總覽、結構、功能與修改指南 |
+| [CLOUDFLARE.md](CLOUDFLARE.md) | Workers／D1 的現行設定、API 與維運 |
+| [GIT_DEPLOY.md](GIT_DEPLOY.md) | GitHub → Cloudflare Workers Builds 設定 |
+| [GO.md](GO.md) | 另一份 Go 伺服器版（不在 Cloudflare Workers 上跑） |
+
+## 快速開始
+
+### 靜態預覽
 
 ```bash
 cd fireflygirl
 python3 -m http.server 8765
-# 打開 http://localhost:8765
+# http://localhost:8765
 ```
 
-也可以直接以瀏覽器開啟 `index.html`（Google Fonts 與部分 clipboard 功能需要連網）。
+> 靜態 Server 沒有 `/api/apply`，按送出會失敗（會引導加官方 LINE）；要測表單請跑 Worker。
+
+### 本機 Worker＋D1
+
+```bash
+cd fireflygirl
+npm install
+npx wrangler login
+npx wrangler d1 migrations apply fireflygirl-applications --local
+npx wrangler dev
+# http://127.0.0.1:8787
+```
+
+### 常用 npm scripts
+
+| Script | 用途 |
+|---|---|
+| `npm run dev` | `wrangler dev`（含 API） |
+| `npm run deploy` | `wrangler deploy` |
+| `npm run db:migrate:local` | 套用本地 D1 migration |
+| `npm run db:migrate:remote` | 套用遠端 D1 migration |
+
+## 已上線設定
+
+| 項目 | 值 |
+|---|---|
+| 網域 | `https://sugo-girl.cv/`、`https://www.sugo-girl.cv/` |
+| Worker | `fireflygirl` |
+| GitHub repo | `avs-checker/fireflygirl-site`，production branch `main` |
+| 部署方式 | Cloudflare Workers Builds（push 到 main 自動 build） |
+| Static assets | 網站根目錄（`.assetsignore` 排除內部檔案） |
+| D1 | `fireflygirl-applications`（binding `DB`，id 見 `wrangler.jsonc`） |
+| migration | `cloudflare/migrations/0001_init.sql` |
+
+Cloudflare Workers Builds 設定：Root directory `/`、Build command **留空**（Workers Builds 會自動 npm install）、Deploy command `npx wrangler deploy`。詳見 [GIT_DEPLOY.md](GIT_DEPLOY.md)。
 
 ## 檔案結構
 
-```
+```text
 fireflygirl/
-├── index.html
-├── README.md
-├── CLOUDFLARE.md
-├── robots.txt
-├── wrangler.jsonc
-├── package.json
-├── .assetsignore
-├── .gitignore
-├── preview/
-│   ├── desktop-hero.jpg
-│   ├── desktop-full.jpg
-│   ├── girls.jpg
-│   └── mobile-hero.jpg
+├── index.html                 # 繁中主頁（預設）
+├── index-zh-cn.html           # 簡體主頁
+├── index-en.html              # English 主頁
+├── signup.html / signup-zh-cn.html / signup-en.html   # 獨立註冊教學頁
+├── terms*.html                # SUGO 服務協議
+├── privacy-policy*.html       # SUGO 隱私政策
+├── child-safety*.html         # 兒童安全政策
+├── community-guidelines*.html # 社區公約
+├── platform-rules*.html       # 平臺規範
+├── assets/
+│   ├── css/style.css
+│   ├── js/app.js              # 繁中互動
+│   ├── js/app.zh-cn.js        # 簡中互動
+│   ├── js/app.en.js           # English 互動
+│   ├── js/lang.js             # 瀏覽器語言自動切換＋語言選單
+│   └── img/                   # Logo、QR、相片、商店徽章、hero 素材…
 ├── cloudflare/
-│   ├── worker.mjs
-│   ├── apply.mjs
+│   ├── worker.mjs             # /api/* 路由＋靜態 fallback
+│   ├── apply.mjs              # /api/apply 驗證＋D1 寫入
 │   └── migrations/0001_init.sql
-└── assets/
-    ├── favicon.svg
-    ├── css/style.css
-    ├── js/app.js
-    └── img/
-        ├── og.jpg            # 1200 × 630 社群分享圖
-        ├── apple-touch-icon.png
-        ├── noise.png         # 細微紙紋顆粒
-        └── girls/
-            ├── 01.webp … 05.webp   # 5 張 4:5 主播照片（由九宮格素材切割）
+├── main.go / main_test.go / go.mod / go.sum   # Go 版（見 GO.md）
+├── wrangler.jsonc / package.json
+├── preview/                   # 桌機與手機截圖
+├── README.md / CLOUDFLARE.md / GIT_DEPLOY.md / GO.md
+└── robots.txt
 ```
 
-## 已完成的功能
+共 21 個 HTML＝7 類頁面 × 3 語系（主頁、註冊教學、5 個法務頁）。
 
-- **環繞頭像**：hero orb 外圍有 9 個圓形頭像（5 位女生＋ Gina 第 13 組第 8 張 `assets/img/girls/06.webp`＋ s11 第 5 張 `assets/img/girls/07.webp`＋ s5 第 6 張 `assets/img/girls/08.webp`＋ s7 第 3 張 `assets/img/girls/09.webp`）沿軌道 36 秒一圈旋轉；頭像反向保持正立，`prefers-reduced-motion` 時停轉。
-- **直播主播 floating chip**：hero orb 右上新增 `.float-chip--live` 框，文字「直播主播／展現才藝型」。
-- **職缺 floating chip 等距**：語聊師／直播主播／字聊師三框改為約 120° 的正三角配置（上左／上右／正下），並向外移到不遮住圓圈；已移除 0 元浮動框。
-- **網站 Logo**：使用 SUGO 官方彩色 `assets/img/sugo-logo.png`（header/footer 品牌 icon、favicon、apple-touch-icon、JSON-LD logo）。
-- **Hero**：Canvas 螢火蟲粒子（滑鼠可輕輕推開光點）、旋轉環形文字、發光核心、浮動職缺小卡、四項數據亮點。hero 有「背景動效 開／關」按鈕（localStorage 記憶）；系統 reduce-motion 時預設靜止、可按鈕開啟，手機版粒子數與移動速度已加強。
-- **跑馬燈**：不簽約／不綁固定時數／一對一教學等關鍵訊息連續輪播。
-- **為什麼是螢火蟲SUGO Girl**：6 張特色卡（三不原則以螢光黃綠強調）。
-- **招募職缺**：字聊師、語聊師、直播三張大型卡片，皆標「無經驗可」；卡片 CTA 會自動預選表單的應徵類型。
-- **發光小測驗**：3 題互動，結果分為「聲音型／文字型／雙棲型螢火蟲」，並把推薦職缺帶入表單。
-- **主播政策**：鑽石兌現比例（10,000 鑽石 = 1 美金、10 美金可提現、每週提現）、禮物 70% 分成、遊戲分成、每日上榜獎勵最高 200 美金；3–5 分鐘影片申請方式、黃金／白銀主播門檻與底薪、重要規則與 5 項福利；鑽石試算滑桿按新比例換算，附原政策海報連結（assets/img/policy.jpg）。
-- **新人流程**：5 步流程 + CTA。
-- **廳長故事**：3 則引言式故事卡（Jessica（照片頭貼 `assets/img/story-jessica.webp`）／創辦人 · 螢火蟲 / 螢你相戀；我是丑女客服（照片頭貼 `assets/img/story-ugly-customer.webp`）／廳長 · 螢火蟲；比奇堡最漂亮的女孩（照片頭貼 `assets/img/story-bikini-bottom.webp`）／廳長 · 螢火蟲 / 螢火民心）。
-- **女孩們寫真牆**：5 張官方提供的主播照片、5 位主播（Gina、蓓蓓、嘉嘉、Emily、史奴比；4:5、640×800 WebP；從 6 張九宮格素材切割，已避開含小孩／多人臉的格子）。SUGO 風格等尺寸方格：桌機 3 欄、5 張時第二列 2 張置中，≤980px 2 欄。滑鼠移入有 zoom，點擊開啟原生 `<dialog>` lightbox；可前後切換、方向鍵與 Esc 關閉；方格下方為 CTA 橫幅。
-- **FAQ**：12 題可展開 / 收合的問答（同時間只開一題）。
-- **應徵表單**：欄位驗證（姓名、年齡 ≥18、LINE ID、可配合時段、同意條款）、錯誤提示、送出成功狀態、可回到表單修改。
-- **其他**：fixed header 捲動變色、頁面進度條、mobile menu、scroll reveal、to-top、浮動 mobile CTA、複製官方 LINE ID、`prefers-reduced-motion` 支援、SEO meta / Open Graph / JSON-LD。
-- **Cloudflare Worker API**：`POST /api/apply` 伺服器端驗證 → D1 `applications` 表；`GET /api/health`；前端送出中／成功／失敗狀態。
-- **SUGO 邀請**：應徵區的 SUGO 邀請卡、成功畫面與頁尾都有入口。分享連結 https://m-share.sugo.com/s/HdDeYD（用連結下載並註冊會自動綁定），推薦碼 **BXSLNF** 可一鍵複製。
+語言檔名規則：繁體無後綴、簡體 `-zh-cn`、英文 `-en`。
 
-## 設計 tokens
+## 首頁資訊架構
+
+1. **Hero**：螢火蟲 canvas、環形軌道頭像（9 個）、發光核心、三個職缺 chip、數據亮點、背景動效開關
+2. Ticker 跑馬燈
+3. `#why` **01 · WHY FIREFLY**：為什麼是我們
+4. `#jobs` **02 · OPEN ROLES**：字聊師／語聊師／直播主播
+5. `#income` **03 · 主播政策**：鑽石換算、分潤、門檻、福利
+6. `#process` **04 · HOW IT WORKS**：5 步新人流程
+7. `#stories` **05 · THEIR LIGHT**：3 則廳長故事
+8. `#girls` **06 · THE GIRLS**：5 位女孩的寫真牆＋ lightbox
+9. `#faq` **07 · FAQ**：12 題 FAQ
+10. `#quiz` **08 · FIND YOUR GLOW**：發光小測驗
+11. `#apply` **09 · APPLY NOW**：線上應徵表單與 SUGO 邀請卡
+
+主選單：為什麼是我們／招募職缺／主播政策／新人流程／女孩們／常見問題／**註冊教學**（連結獨立頁）／立即應徵。
+
+### 女孩名單（照頁面順序）
+
+| # | 名字 | 職位／風格 | 照片 |
+|---|---|---|---|
+| 01 | Gina | 語聊師・深夜電台系 | `assets/img/girls/01.webp` |
+| 02 | 蓓蓓 | 語聊師・慢熟系 | `assets/img/girls/02.webp` |
+| 03 | Emily | 字聊師・一句話接住你 | `assets/img/girls/03.webp` |
+| 04 | 嘉嘉 | 字聊師・安靜的陪伴 | `assets/img/girls/04.webp` |
+| 05 | 史奴比 | 語聊師・開麥就會發光 | `assets/img/girls/05.webp` |
+
+換照片時要同步改 `<img alt>` 與按鈕上的 `data-name` / `data-role` / `data-quote` / `data-alt`。`girls/06.webp`～`09.webp` 只用於 hero 環繞頭像。
+
+## 功能重點
+
+- **Hero 動效**：Canvas 螢火蟲、旋轉環形文字、9 個環繞頭像；「背景動效 開／關」存 `localStorage`（系統 reduced-motion 時預設靜止）。
+- **主播政策**：10,000 鑽石＝1 美金、10 美金可提現、每週提現、禮物 70% 分成、每日上榜獎勵最高 200 美金；3–5 分鐘影片申請、黃金／白銀門檻、規則與福利、鑽石試算滑桿。原始政策海報：`assets/img/policy.jpg`。
+- **應徵表單**：必填姓名／年齡 18–80／LINE ID／應徵類型／至少一個時段／同意；前端驗證、送出中／成功／失敗狀態、成功畫面可回到表單修改；表單欄位另可選填身份、經驗、IG、原因。
+- **互動**：FAQ 同時只開一題、女孩照片 lightbox（方向鍵／Esc）、複製官方 LINE、固定頂部導覽、手機選單、進度條、mobile CTA。
+- **法務頁**：terms（11 章，含退款）、privacy-policy、child-safety、community-guidelines、platform-rules；與首頁互連，每頁三語＋ hreflang。
+
+### 發光小測驗
+
+3 題、每題 A／B／C：
+
+- A = `voice` 聲音型 → 語聊師
+- B = `text` 文字型 → 字聊師
+- C = `live` 直播型 → 直播主播
+- 多數決；若三題各選不同 → **三棲型螢火蟲**，CTA type＝`三種都想了解`
+
+結果的 `data-apply-type` 一定是 Worker 接受的原始值（`語聊師`／`字聊師`／`直播`／`三種都想了解`）。詳情可查 `assets/js/app*.js` 的 `RESULTS` 物件。
+
+### 註冊教學頁
+
+- `signup.html`／`signup-zh-cn.html`／`signup-en.html`，從首頁選單／footer「註冊教學」進入。
+- 三步：**下載／開啟 SUGO → 註冊成功後查看系統訊息 → 點「加入公會」完成認證**。
+- 邀請碼 `BXSLNF`；手動綁定：我的 → 邀請好友 → 輸入邀請碼。
+- 簡體版 `signup-zh-cn.html` 另有官方風格的 `vc-hero`（SUGO 速聊、成为主播 CTA、商店徽章、手機圖）與「字聊師招募」banner（`assets/img/signup-zh-cn-promo.webp`）。
+
+### SUGO 邀請與商店下載
+
+- 分享連結：https://m-share.sugo.com/s/HdDeYD
+- 邀請碼：**BXSLNF**
+- App Store（US）：https://apps.apple.com/us/app/id1574436604
+- Google Play：https://play.google.com/store/apps/details?id=com.voicemaker.android
+- 商店徽章在 footer 品牌區（「✦ 2026 現正招募中」下方），三語都使用；`signup-zh-cn` hero 也有同樣按鈕。
+- 官方 LINE：**@178hbbxe**（https://line.me/R/ti/p/@178hbbxe），服務時間每日 07:30–23:30
+- Email：`hello@sugo-girl.cv`
+
+## 表單 API 與 D1
+
+```text
+GET  /api/health   → { "ok": true, "db": true }
+POST /api/apply    → { "ok": true, "id": <id> }
+```
+
+- 表：D1 `applications`（`cloudflare/migrations/0001_init.sql`）  
+  欄位：id、created_at、name、age、line_id、line_name、role_type、identity、experience、days、ig、times、why、source、country
+- `times` 以 JSON 字串儲存；`role_type` 是上文四個原始 type 之一。
+- Server 端驗證：姓名長度、年齡 18–80、LINE ID、type、時段、consent；body 上限 50KB；CORS 全開。
+- 未綁 D1 回 503；DB error 回 500；成功回 200。
+- 這個 API 目前沒有 Turnstile／rate limit，要投廣告前建議補上。
+
+查看資料（需先在本地 `npx wrangler login`）：
+
+```bash
+npx wrangler d1 execute fireflygirl-applications --remote \
+  --command "SELECT id, created_at, name, age, line_id, role_type, times FROM applications ORDER BY id DESC LIMIT 50;"
+```
+
+## 多語系
+
+- 繁體：`*.html`（預設）
+- 简体：`*-zh-cn.html`（OpenCC 轉換）
+- English：`*-en.html`（`app.en.js`）
+- `assets/js/lang.js` 讀 `navigator.languages`：zh-TW／zh-HK／zh-Hant → 繁體；zh-CN／zh-SG／zh-Hans → 簡體；其他 → 英文。
+- 手動選單在 footer；選擇存 `localStorage['ff-lang-pref']`（選「自動」會刪除）。`?nolang=1` 可暫停自動切換。
+- 每頁都有 `hreflang`（zh-Hant／zh-Hans／en／x-default）。
+- 表單的 `value`／`data-apply-type` 保持原始繁體值，不受語言切換影響。
+
+## 設計與素材
 
 | 用途 | Token | 色值 |
 |---|---|---|
@@ -77,91 +203,23 @@ fireflygirl/
 | 次要文字 | `--muted` | `#8e9d86` |
 | 卡片描邊 | `--line` | `rgba(214,255,181,.12)` |
 
-字體：`Noto Sans TC`（中文標題 900）、`Space Grotesk`（英文 / 數字標籤）、`Instrument Serif` italic（Girl / 引言）。視覺圖形為 CSS / SVG / Canvas 原創；女孩們的 5 張照片由官方提供（已排除含小孩及多人臉的格子）。
+字體：`Noto Sans TC`（中文）、`Space Grotesk`（英文數字）、`Instrument Serif` italic。素材包含：`sugo-logo.png`、`line-qr.png`（官方 LINE QR）、`og.jpg`、`noise.png`、`policy.jpg`、`story-*.webp`、`girls/01–09.webp`、商店徽章與 `vc-hero` 的 `voicemaker-hero-bg.webp`／`sugo-app-phone.webp`。
 
-## 女孩們照片
+換標題、Hero（`index.html` 開頭）、區段文字、Q&A 直接改 HTML。改互動（quiz 結果、表單訊息、複製按鈕）要改 `app.js` 的三個語言版本。改首頁都記得同步 `index-zh-cn.html` 與 `index-en.html`。
 
-- `assets/img/girls/01.webp` ~ `05.webp` 是 640 × 800（4:5）的主播照片，由用戶提供的九宮格圖切割而來。切割後的原始格子放在 `.ref/photos/tiles/`，含小孩的 `s4_r1c3` 與多人臉的 `s1_r1c2` / `s1_r2c2` / `s2_r2c1` / `s6_r3c3` 未使用；目前 01 取自 `s13_r2c1`、02 取自 `s5_r2c2`、03 取自 `s12_r1c2`、04 取自 `s11_r3c2`、05 為單張原圖。
-- 目前 5 張：`01` `s13_r2c1`（Gina・灰色上衣）、`02` `s5_r2c2`（蓓蓓・藍色上衣）、`03` `s12_r1c2`（Emily・米色西裝外套）、`04` `s11_r3c2`（嘉嘉・淺綠色上衣）、`05` 單張原圖（史奴比・玩偶照）。
-- **換照片**：保持檔名與 4:5 比例覆蓋即可；同時更新 `<img>` 的 `alt`、按鈕上的 `data-name` / `data-role` / `data-quote` / `data-alt` 及卡片文字。
-- **新增或減少**：在 `.girls-grid` 增刪 `<article class="girl ...">`，flex 會自動流動（桌機 3 欄、平板與手機 2 欄；不足一列時置中）；JS 依 `[data-girl-open]` 數量自動更新「01 / 05」與箭頭循環。
-- 5 張 WebP 共約 290 KB，全部使用 `loading="lazy"`。
+## 修改與維運備忘
 
-## SUGO 推薦連結
+- **改邀請碼／連結**：全站搜 `BXSLNF`、`m-share.sugo.com/s/HdDeYD`；商店連結搜 `apps.apple.com`、`play.google.com`。
+- **改 schema**：在 `cloudflare/migrations/` 新增下一個 `0002_*.sql`，再 `npx wrangler d1 migrations apply fireflygirl-applications --remote`。
+- **上線**：直接 push `main`；Cloudflare Workers Builds 會自動 build & deploy（約 30–60 秒）。不用手動 wrangler deploy。
+- **不要**把 `.wrangler/`、`node_modules`、`data/`、DB 檔、`.git` 上傳；`.assetsignore` 已列出相關排除（含 Go 源碼、文件）。
+- 新增 HTML 圖或文字時，記得 `.assetsignore` 不要把要公開的資產排除；不要把 README／雲端設定檔放進資產。
+- 法務頁英文是機器輔助翻譯；正式使用前建議人工校閱，尤其條款與退款條文。
+- 政策數字／「下載量已破百萬」等文案取自官方資料與政策海報，正式投放前依現行制度確認。
+- 舊的 `preview/desktop-hero.jpg`／`mobile-hero.jpg` 是早期預覽；最新參考看 `preview/desktop-full.jpg` 與 `preview/girls.jpg`。
 
-- 分享連結：https://m-share.sugo.com/s/HdDeYD
-- 推薦碼：**BXSLNF**（顯示在應徵區的 SUGO 邀請卡、成功畫面與頁尾；點擊可複製）
-- 用連結下載並註冊會自動綁定邀請者。
-- SUGO 服務協議（服務條款）：站內 `terms.html`（依官方 sugo.live 2026-05-21 繁體版重建，11 章、含八、退款；4 個 contact@sugochat.com mailto）。
-- SUGO 兒童安全政策：站內 `child-safety.html`（轉載官方 zh-TW 政策，含 11 節錄與 mailto 舉報信箱；首頁頁尾＋邀請卡提示＋條款頁皆可進入）。
-- SUGO 社區公約：站內 `community-guidelines.html`（轉載官方 zh-TW；6 節錄、87 條清單、目錄；首頁頁尾＋邀請卡提示＋條款頁＋兒安頁皆可進入）。
-- SUGO 隱私政策：站內 `privacy-policy.html`（轉載官方 zh-TW 翻譯；11 節錄、目錄、contact@sugo.com mailto；首頁＋法務頁互連）。
-- SUGO 平臺規範：站內 `platform-rules.html`（轉載官方 zh-TW；總則／開播違規管理辦法／附則，5 個目錄節點）。
-- 要更換連結／推薦碼：全站搜尋 `BXSLNF` 與 `m-share.sugo.com/s/HdDeYD` 即可。
+## 檢查方式
 
-## 上線前要替換的 placeholder
-
-1. **官方 LINE**：已設為 **@178hbbxe**（`index.html` 的顯示文字與 `line.me` 連結、`app.js` 的複製按鈕都是同一組；如要更換搜尋 `@178hbbxe` 即可）。
-2. **Email**：`hello@sugo-girl.cv` 仍是示範信箱。
-3. **網域**：JSON-LD 裡的 `https://sugo-girl.cv/` 與 OG 圖請改成正式網域。
-4. **表單後端**：已改為打 Cloudflare Worker 的 `POST /api/apply`（D1 儲存）→ 見 [CLOUDFLARE.md](CLOUDFLARE.md)。本機靜態預覽若沒起 Worker，送出會顯示「送出失敗，請加入官方 LINE」而不會假成功。
-5. **數據**：2 大合作平台（Sugo /） / 3 種職缺 / 1:1 / 0 元及主播政策數字皆依本次提供的政策圖謄寫，正式上線前請確認現行制度。
-
-## 部署
-
-**Cloudflare Workers + D1 已設定完成**：`wrangler.jsonc` + `cloudflare/worker.mjs` + `cloudflare/migrations/0001_init.sql`。詳見 [CLOUDFLARE.md](CLOUDFLARE.md)。
-
-- Workers（推薦，一站）：`npm install` → `npx wrangler login` → `npx wrangler d1 create fireflygirl-applications`（把 id 填進 `wrangler.jsonc`）→ `npx wrangler d1 migrations apply fireflygirl-applications --remote` → `npx wrangler deploy`。
-- Pages 仍可只放靜態前端：把 `<meta name="apply-endpoint">` 改成 Worker 的完整 `/api/apply` 網址即可（API 已開 CORS）。
-- 其他靜態平台（Netlify / Vercel / GitHub Pages）仍可放前端，只是表單需另接 Worker API 或把 endpoint 指向你的 Worker。
-
-整個 `fireflygirl/` 資料夾可使用相對路徑；網址在子路徑（例如 `/fireflygirl/`）也能運作。
-
-## 備註
-
-- 無 JavaScript 時內容仍可閱讀；互動（quiz / 表單 / 計算機）需要 JS。
-- `prefers-reduced-motion` 開啟時，螢火蟲只畫靜態畫面，所有動畫幾乎停止。
-- 已用 Playwright（Chrome）在 1440px 與 390px 兩種寬度檢查：無水平溢出，quiz／計算機／FAQ／表單／mobile nav／女孩們 lightbox 全數通過。並用 `wrangler dev`（Workers + D1）驗證：表單成功寫入 `applications`、年齡 < 18 回 400、API 失敗時顯示官方 LINE 提示。
-
-## Go 版
-
-另附可獨立執行的 Go 單一執行檔版：`main.go`（`go:embed` 靜態站＋`net/http`＋SQLite），執行方式與對應關係見 `GO.md`。
-
-## 多語系自動切換
-
-網站支援繁體中文（預設）、簡體中文與英文，依瀏覽器語言自動切換：
-
-- 繁體：`index.html`、`terms.html` 等原檔
-- 简体：`index-zh-cn.html`、`terms-zh-cn.html` 等（OpenCC）
-- English：`index-en.html`、`terms-en.html` 等（`assets/js/app.en.js`）
-- 自動判斷：`assets/js/lang.js` 讀 `navigator.languages`；手動選單在 footer，選擇存 `localStorage['ff-lang-pref']`（`auto`＝清除記憶）
-- 每頁都有 `hreflang`（zh-Hant / zh-Hans / en / x-default）
-- 表單 `value`／`data-apply-type` 保持原始繁體值，Worker 驗證不受語言影響
-
-### 發光小測驗
-
-3 題皆為 A 語聊／B 字聊／C 直播；多數決決定結果（聲音型／文字型／直播型），三題各選不同則為三棲型（CTA＝「三種都想了解」）。`data-quiz-answer` 值：`voice`、`text`、`live`。
-
-### 註冊教學（獨立頁）
-
-獨立頁：`signup.html`（繁中）、`signup-zh-cn.html`、`signup-en.html`；主選單與 footer 連到對應語系頁。三步：下載／開啟 SUGO → 註冊成功後看系統訊息 → 點「加入公會」；附邀請碼 BXSLNF、下載連結與手動綁定路徑（我的 → 邀請好友 → 輸入邀請碼）。頁面使用 terms 頁的 topbar 版型並有 hreflang；首頁已移除 #signup section，quiz 08、apply 09。
-
-### 商店下載按鈕
-
-footer 左側品牌區（「✦ 2026 現正招募中」下方）新增兩個商店 badge（三語）：App Store 與 Google Play。連結：`https://apps.apple.com/us/app/id1574436604`、`https://play.google.com/store/apps/details?id=com.voicemaker.android`。圖檔：`assets/img/app-store-badge.png`、`google-play-badge.png`（繁中/簡中）、`google-play-badge-en.png`（English）。
-
-### signup-zh-cn 橫幅
-
-`signup-zh-cn.html` 標題下、三步流程上加入 `assets/img/signup-zh-cn-promo.webp`（800×400「SUGO 速聊 字聊師招募」）；`.signup-promo` 最大 800px 置中、手機 100% 寬。
-
-### signup-zh-cn 官方風 hero
-
-`signup-zh-cn.html` 最上方加入 `vc-hero`：SUGO 速聊 h1＋官方介紹文案＋「成为主播」CTA（→ m-share.sugo.com/s/HdDeYD）＋App Store/Google Play 徽章＋手機 App 截圖。素材：`voicemaker-hero-bg.webp`、`sugo-app-phone.webp`；≤900px 單欄。原三步註冊教學改用 h2 保留。
-
-### 手機 footer
-
-≤760px 手機 footer：探索／工作型態並排在最前，之後才是品牌區（logo／標語／2026／商店徽章），最後聯絡我們；桌面維持品牌最前。≤560px 兩欄、`.footer-col` gap 7px、lang-pick nowrap；390px footer 高度約 1150→884px。
-
-### 手機 footer QR
-
-≤760px `.footer-contact` 改 `justify-content:flex-start;gap:28px`：390px QR 左邊由 294→217（往左 77px），桌面維持 space-between。
+- Playwright（Chrome）曾檢查 1440／1024／768／600／390px：無水平 overflow，quiz／計算機／FAQ／表單／mobile nav／lightbox 正常。
+- Worker 本機：`npx wrangler dev` 測 `GET /api/health` 與 `POST /api/apply`。
+- Go 版：`go test ./...`（詳見 [GO.md](GO.md)）。

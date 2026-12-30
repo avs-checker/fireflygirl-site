@@ -32,7 +32,7 @@ import (
 	_ "modernc.org/sqlite"
 )
 
-//go:embed index.html terms.html privacy-policy.html child-safety.html community-guidelines.html platform-rules.html assets preview
+//go:embed *.html assets preview
 var siteFS embed.FS
 
 //go:embed cloudflare/migrations/0001_init.sql
